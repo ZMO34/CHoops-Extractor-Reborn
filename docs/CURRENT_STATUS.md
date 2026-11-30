@@ -1,3 +1,12 @@
+# Experimental RPCS3 package exporter
+
+Mod Builder can package a previously rebuilt US College Hoops 2K8 JB and the
+official BLUS30078 v1.10 update into one local PKG. The game-list title, PNG icon,
+and displayed version are configurable. Packages retain BLUS30078 and mark
+files for replacement in RPCS3 installed title data. The exporter does not move
+or update the original disc folder. A separate disc entry may remain visible.
+The same-serial install and boot path is pending a manual RPCS3 check.
+
 # v1.23 — native macOS and Windows release packaging
 
 Added native Apple Silicon and Intel Mac app packaging alongside Windows x64.

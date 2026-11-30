@@ -1,5 +1,11 @@
 # v1.23
 
+## 1.24
+
+- Add experimental Mod Builder and CLI export of local RPCS3 packages for
+  BLUS30078, with a configurable game-list title, PNG icon and displayed version.
+
+
 - Native macOS Apple Silicon/Intel app packages and Windows x64 release archives.
 - Mac writable data outside the app bundle; native audio and OpenGL package checks.
 - Per-package source identity and checksums; existing v1.22 behavior retained.

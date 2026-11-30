@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "choops-extractor-reborn"
-version = "1.23"
+version = "1.24"
 requires-python = ">=3.11"
 dependencies = ["pycryptodome>=3.20,<4"]
 description = "Preservation-first PS3 College Hoops 2K8 archive tools"
@@ -13,6 +13,7 @@ desktop = ["PySide6>=6.8,<7", "Pillow>=11"]
 dev = ["PySide6>=6.8,<7", "Pillow>=11", "pytest>=8", "pytest-qt>=4", "ruff>=0.9", "mypy>=1.14", "psutil>=6", "PyInstaller>=6"]
 [project.scripts]
 choops = "choops_py.cli:main"
+choops-build-pkg = "choops_py.archive.build_pkg:main"
 choops-studio = "choops_py.studio:main"
 [tool.setuptools.packages.find]
 include = ["choops_py*"]
