@@ -88,6 +88,15 @@ source docs; update those docs, then regenerate rather than editing this output.
 
 Embedded source: docs/CURRENT_STATUS.md
 
+# Experimental RPCS3 package exporter
+
+Mod Builder can package a previously rebuilt US College Hoops 2K8 JB and the
+official BLUS30078 v1.10 update into one local PKG. The game-list title, PNG icon,
+and displayed version are configurable. Packages retain BLUS30078 and mark
+files for replacement in RPCS3 installed title data. The exporter does not move
+or update the original disc folder. A separate disc entry may remain visible.
+The same-serial install and boot path is pending a manual RPCS3 check.
+
 # v1.23 — native macOS and Windows release packaging
 
 Added native Apple Silicon and Intel Mac app packaging alongside Windows x64.
@@ -633,7 +642,7 @@ No backport is implemented; modern runtime features remain distinct from assets.
 
 Embedded source: docs/FEATURE_MATRIX.md
 
-# Current support matrix — v1.23
+# Current support matrix — v1.24
 
 Supported means structurally verified by parsers and automated fixtures. No row
 certifies game/runtime compatibility. Unknown variants fail explicitly.
@@ -644,6 +653,7 @@ certifies game/runtime compatibility. Unknown variants fail explicitly.
 | IFF/CDF, texture inspection | Supported known layouts | Supported known layouts | Supported known layouts, including observed ZLIB blocks |
 | DDS overrides / static preview | Supported known layouts | Supported known layouts | Preview/preflight supported; some newer mesh/UV bindings unavailable |
 | Manual fixed/growing/repacked JB output | Supported layout, synthetic verification | Supported layout, synthetic verification | Blocked: authenticated SDAT/extended writer not established |
+| Experimental local RPCS3 PKG export | US BLUS30078 only, rebuilt JB and official v1.10 required | Unsupported | Unsupported |
 | Roster identity | College Hoops schema | Separate NBA 2K9 schema | Separate NBA 2K14 schema |
 | Roster editing | Confirmed names, ratings, appearance, history, palettes, footwear, assignment | Confirmed numeric/text fields only | Confirmed numeric/text fields only, including observed secondary position |
 | CSV / selective comparison import | Supported confirmed College Hoops fields | Not a general NBA bulk editor | Not a general NBA bulk editor |
@@ -795,6 +805,23 @@ GPU texture size has been certified. The editor rejects unknown layouts instead
 of treating a successful DDS decode as proof of game compatibility.
 No agent creates a real testing JB or launches RPCS3. The user chooses when and
 how to test the manually built output.
+
+## Build an RPCS3 package
+
+After rebuilding the US College Hoops 2K8 JB, choose **Build as PKG** in Mod
+Builder. Select the rebuilt JB and your official BLUS30078 v1.10 update PKG.
+Set the title and display version, and optionally supply a PNG up to 320 by 176
+pixels. The CLI equivalent is
+`choops-build-pkg REBUILT_JB OFFICIAL_UPDATE.pkg OUTPUT.pkg --title "College Hoops 2K8 Reborn" --version 01.10 --icon ICON.png`.
+Omit the icon option to use the JB icon. The displayed version does not change
+the bundled v1.10 executable.
+
+The package targets the existing BLUS30078 installed-data directory and can
+replace its files. The original disc folder is separate. Use a test RPCS3
+installation for the first install. Boot and game-list behavior with the
+original serial remain unverified. Keep generated packages local because they
+include the game executable and data. On macOS and Linux, save to a filesystem supporting hard links for atomic,
+no-overwrite publication.
 
 ---
 
@@ -5396,6 +5423,13 @@ see [uniform mesh editing](UNIFORM_MESH_EDITING.md). No arbitrary topology/NBA w
 
 Embedded source: docs/TEST_REPORT.md
 
+# v1.24 RPCS3 PKG export
+
+The synthetic package regression decrypts the generated PKG and checks the
+original serial, overwrite flags, title, icon, both version fields, executable
+and archive payloads, and existing-output rejection. The targeted regression
+and offscreen Studio startup smoke passed on Windows. The same-serial RPCS3
+install and boot remain pending manual testing.
 # v1.23 desktop release validation
 
 Local source and isolated exact-head verification: **967 passed,10 skipped,

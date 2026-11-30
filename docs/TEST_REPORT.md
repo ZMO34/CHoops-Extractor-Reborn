@@ -1,3 +1,10 @@
+# v1.24 RPCS3 PKG export
+
+The synthetic package regression decrypts the generated PKG and checks the
+original serial, overwrite flags, title, icon, both version fields, executable
+and archive payloads, and existing-output rejection. The targeted regression
+and offscreen Studio startup smoke passed on Windows. The same-serial RPCS3
+install and boot remain pending manual testing.
 # v1.23 desktop release validation
 
 Local source and isolated exact-head verification: **967 passed,10 skipped,

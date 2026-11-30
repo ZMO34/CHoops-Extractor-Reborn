@@ -1,4 +1,4 @@
-# Current support matrix — v1.23
+# Current support matrix — v1.24
 
 Supported means structurally verified by parsers and automated fixtures. No row
 certifies game/runtime compatibility. Unknown variants fail explicitly.
@@ -9,6 +9,7 @@ certifies game/runtime compatibility. Unknown variants fail explicitly.
 | IFF/CDF, texture inspection | Supported known layouts | Supported known layouts | Supported known layouts, including observed ZLIB blocks |
 | DDS overrides / static preview | Supported known layouts | Supported known layouts | Preview/preflight supported; some newer mesh/UV bindings unavailable |
 | Manual fixed/growing/repacked JB output | Supported layout, synthetic verification | Supported layout, synthetic verification | Blocked: authenticated SDAT/extended writer not established |
+| Experimental local RPCS3 PKG export | US BLUS30078 only, rebuilt JB and official v1.10 required | Unsupported | Unsupported |
 | Roster identity | College Hoops schema | Separate NBA 2K9 schema | Separate NBA 2K14 schema |
 | Roster editing | Confirmed names, ratings, appearance, history, palettes, footwear, assignment | Confirmed numeric/text fields only | Confirmed numeric/text fields only, including observed secondary position |
 | CSV / selective comparison import | Supported confirmed College Hoops fields | Not a general NBA bulk editor | Not a general NBA bulk editor |

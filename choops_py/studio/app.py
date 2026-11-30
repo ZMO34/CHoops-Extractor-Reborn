@@ -2268,6 +2268,7 @@ class Window(QMainWindow):
                 ("Export mod patch…", self.export_mod_patch),
                 ("Import mod patch…", self.import_mod_patch),
                 ("Build JB copy", lambda: self.build_game(False)),
+                ("Build as PKG…", self.build_pkg),
             ],
         )
 
@@ -2276,6 +2277,35 @@ class Window(QMainWindow):
         self.build_details.setReadOnly(True)
 
         layout.addWidget(self.build_details)
+
+    def build_pkg(self):
+        from ..archive.build_pkg import build
+
+        game = QFileDialog.getExistingDirectory(self, "Select the rebuilt US 2K8 JB folder", self.build_path.text())
+        if not game:
+            return
+        update, _ = QFileDialog.getOpenFileName(self, "Select official US 2K8 v1.10 update", "", "PS3 packages (*.pkg)")
+        if not update:
+            return
+        title, accepted = QInputDialog.getText(self, "Package title", "Game-list title", text="College Hoops 2K8 Reborn")
+        if not accepted:
+            return
+        version, accepted = QInputDialog.getText(self, "Package version", "Displayed version (for example, 01.10)", text="01.10")
+        if not accepted:
+            return
+        icon, _ = QFileDialog.getOpenFileName(self, "Select a custom icon or cancel to keep the current icon", "", "PNG images (*.png)")
+        output, _ = QFileDialog.getSaveFileName(self, "Save RPCS3 package", str(Path(game).parent / "Reborn-BLUS30078.pkg"), "PS3 packages (*.pkg)")
+        if not output:
+            return
+        destination = Path(output)
+        if not destination.suffix:
+            destination = destination.with_suffix(".pkg")
+        self.run_job(
+            "Build RPCS3 package",
+            lambda job: build(Path(game), Path(update), destination, title=title, icon=icon or None, version=version, job=job),
+            lambda path: self.build_details.setPlainText(f"Verified package written to {path}"),
+            cancellable=True,
+        )
 
     def choose_build_output(self):
         path=QFileDialog.getExistingDirectory(self,'Choose an empty JB output folder (any drive)',self.build_path.text())
